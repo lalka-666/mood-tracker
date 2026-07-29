@@ -46,7 +46,7 @@ async def cho_zval():
     return {"че звал": "сларк?"}
 
 
-@app.post("/entries")
+@app.post("/entries", status_code=201)
 async def create_entry(entry: EntryCreate):
     mood = entry.mood
     note = entry.note

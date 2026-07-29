@@ -17,9 +17,12 @@ async def create_entry(mood, note):
             "http://127.0.0.1:8000/entries", 
             json=new_entry
         )
-        data = response.json()
-        print(data)
-            
+        if response.is_success:
+            data = response.json()
+            print(data)
+        else:
+            print(f"Error: {response.status_code} - {response.text}")
+
 
 async def get_entries(date: str | None = None):
     if date:
