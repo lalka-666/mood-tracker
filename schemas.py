@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class EntryResponse(BaseModel):
@@ -6,6 +6,11 @@ class EntryResponse(BaseModel):
     mood: int
     note: str | None = None
     date: str | None = None
+    
+    
+class EntryCreate(BaseModel):
+    mood: int = Field(ge=1, le=10)
+    note: str
     
     
 class ErrorResponse(BaseModel):
@@ -27,4 +32,3 @@ async def to_entry_response(rows):
             )
         )
     return response
-    

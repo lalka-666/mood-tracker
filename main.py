@@ -10,7 +10,7 @@ from db import (
     select_all_table,
     select_enries_for_day,
 )
-from schemas import EntryResponse, ErrorResponse, to_entry_response
+from schemas import EntryCreate, EntryResponse, ErrorResponse, to_entry_response
 
 
 @asynccontextmanager 
@@ -47,9 +47,9 @@ async def cho_zval():
 
 
 @app.post("/entries")
-async def create_entry(entry: dict):
-    mood = entry.get("mood")
-    note = entry.get("note")
+async def create_entry(entry: EntryCreate):
+    mood = entry.mood
+    note = entry.note
     id = await insertInTable(mood, note)
     response = EntryResponse(id=id, mood=mood, note=note)
     return response
